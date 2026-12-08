@@ -2,114 +2,60 @@
 
 **Beyond Visibility – Intelligent Awareness for Firefighter Safety**
 
-## Overview
-
-Pro Sight AI is a wearable firefighter safety-assistance system designed to improve situational awareness during rescue operations in smoke-filled and low-visibility environments.
-
-The system combines 60–64 GHz mmWave radar, motion sensing, infrared temperature measurement, and environmental monitoring with an ESP32-S3 controller. It aims to identify potential human presence, monitor firefighter movement, detect possible fall events, and provide timely alerts through audio, visual, and haptic feedback.
-
-The system follows an edge-processing approach, enabling local sensor-data processing without depending on cloud connectivity for its core functions.
 
 ## Problem Statement
+Firefighters working in smoke-filled buildings and low-visibility environments face difficulties in locating potential survivors, monitoring their own physical movement, and understanding surrounding environmental conditions. Smoke can severely restrict visibility, making visual identification of people and obstacles difficult during rescue operations. Firefighters also need to remain aware of possible fall events and changes in environmental conditions while carrying out rescue activities. Relying on separate monitoring devices can make it difficult to obtain and interpret all this information together. Safety Vest aims to address these challenges through an integrated wearable safety-assistance system that provides sensor-based information and alerts to support firefighter situational awareness.
 
-Firefighters operating in smoke-filled buildings and low-visibility environments face difficulties in:
-
-- Identifying potential human presence during rescue operations.
-- Monitoring their own movement and possible fall events.
-- Observing environmental conditions.
-- Receiving clear alerts while working in noisy and hazardous environments.
-
-Pro Sight AI aims to address these challenges through an integrated wearable sensing and alert platform.
-
-## Project Objectives
-
-- Develop a wearable safety-assistance system for firefighters.
-- Explore mmWave radar-based human detection in low-visibility environments.
-- Monitor firefighter movement and possible fall events using an IMU.
-- Monitor temperature, CO₂ concentration, and humidity.
-- Provide audio, visual, and directional vibration alerts.
-- Process sensor information locally using an ESP32-S3.
-- Explore Wi-Fi-based monitoring and status visualization.
-
-## System Architecture
-
-**Sense → Understand → Decide → Alert**
-
-1. **Sense:** Acquire radar, motion, temperature, and environmental sensor data.
-2. **Understand:** Process and interpret sensor information locally.
-3. **Decide:** Evaluate detection results and configured warning conditions.
-4. **Alert:** Provide feedback through the OLED display, audio announcements, and haptic vibration.
-
-## Hardware Components
-
-| Component | Purpose |
-|---|---|
-| ESP32-S3 | Main controller and edge processing |
-| TI IWR6843AOPEVM | 60–64 GHz mmWave radar |
-| MPU6050 | Motion and fall monitoring |
-| MLX90614 | Infrared temperature measurement |
-| Sensirion SCD41 | CO₂, temperature, and humidity monitoring |
-| SSD1306 OLED | Local information display |
-| DFPlayer Mini | Audio alert output |
-| C10-100 LRA motors (3) | Haptic feedback |
-| DRV2605L drivers (3) | Haptic motor control |
-| TCA9548A | I²C multiplexer for haptic drivers |
-
-*The component list represents the selected hardware architecture. Physical integration and validation are ongoing.*
-
-## Technology Stack
-
-- **Controller:** ESP32-S3
-- **Programming:** Embedded C/C++
-- **Radar:** TI mmWave sensing technology
-- **Communication:** I²C, UART, USB host interface (radar compatibility under evaluation), Wi-Fi
-- **Display:** SSD1306 OLED
-- **Alert systems:** Audio and LRA-based haptic feedback
-- **Processing:** Local edge processing
+## Description
+Smart safety vest designed to assist firefighters during rescue operations in smoke-filled and low-visibility environments. The system integrates a TI IWR6843AOPEVM 60–64 GHz mm Wave radar for human detection, an MPU6050 motion sensor for movement and possible fall monitoring, an MLX90614 infrared temperature sensor, and a Sensirion SCD41 sensor for CO₂ concentration, temperature, and humidity monitoring. An ESP32-S3 acts as the main controller and is intended to process sensor information locally without depending on cloud connectivity for core operations. Based on the interpreted sensor data, the system is designed to provide information through an OLED display, audio announcements, and vibration-based alerts. A Wi-Fi-based dashboard is also planned for monitoring system status. The project follows the working concept Sense → Understand → Decide → Alert, bringing multiple sensing and alert functions together in a wearable platform.
 
 ## Key Features
+- **mmWave Human Detection:** Uses TI IWR6843AOPEVM radar technology to identify potential human presence in low-visibility environments.
+- **Motion Monitoring:** Uses the MPU6050 accelerometer and gyroscope to monitor firefighter movement and identify possible fall events.
+- **Temperature Monitoring:** Uses the MLX90614 infrared sensor for non-contact surface temperature measurement.
+- **Environmental Monitoring:** Uses the SCD41 sensor to monitor CO₂ concentration, temperature, and humidity.
+- **Audio Alerts:** Provides spoken announcements and warning messages through an audio output module.
+- **Haptic Feedback:** Uses a proposed three-motor LRA arrangement to provide directional and general vibration alerts.
+- **OLED Display:** Presents relevant sensor readings and system status locally.
+- **Edge Processing:** Uses the ESP32-S3 for local sensor-data processing, reducing dependence on cloud connectivity for core functions.
 
-- mmWave radar-based human detection.
-- IMU-assisted movement and possible fall monitoring.
-- Infrared temperature measurement.
-- CO₂ and humidity monitoring.
-- OLED-based status visualization.
-- Audio warning and announcement system.
-- Three-motor directional haptic alert architecture.
-- Local processing without cloud dependency for core functions.
-- Planned Wi-Fi-based monitoring dashboard.
+## Technologies Used
+- **Embedded Controller:** ESP32-S3
+- **Programming Language:** Embedded C/C++
+- **Radar Technology:** TI IWR6843AOPEVM 60–64 GHz mmWave radar
+- **Motion Sensing:** MPU6050
+- **Infrared Temperature Sensing:** MLX90614
+- **Environmental Sensing:** Sensirion SCD41
+- **Display Technology:** SSD1306 OLED
+- **Audio Output:** DFPlayer Mini
+- **Haptic Feedback:** C10-100 LRA motors and DRV2605L haptic drivers
+- **I²C Multiplexing:** TCA9548A
+- **Communication Interfaces:** I²C, UART, USB host interface (radar compatibility under evaluation), and Wi-Fi
 
-## Development Status
+## Tools Used
+- Git and GitHub – Version control and project documentation
+- Arduino IDE / ESP-IDF – Embedded firmware development
+- Visual Studio Code – Code editing
+- Serial Monitor – Debugging and monitoring controller output
+- Digital Multimeter – Electrical connection and voltage checks
+- TI mmWave development tools – Radar configuration and testing
 
-| Subsystem | Current Status |
-|---|---|
-| Project architecture | Defined |
-| ESP32-S3 controller selection | Selected |
-| Radar integration | Under development; USB compatibility being evaluated |
-| Motion monitoring | Integration and validation in progress |
-| Environmental sensing | Selected for integration |
-| OLED and audio alerts | Planned for system integration and testing |
-| Three-motor haptic system | Architecture selected; integration pending |
-| Custom PCB | Design not yet started |
-| Wearable enclosure | Under development |
-| Wi-Fi dashboard | Planned |
-| Full system validation | Pending |
+## Team Members
 
-## Future Development
+| Name | Roll Number | Role |
+|---|---|---|
+| YUVARAJ P | 7376251EC352 | Team Lead, System Architecture & Integration |
+| SUJITH KRISHNA R | 7376251EC324 | Embedded Firmware Development |
+| KALAISELVI P | 7376251EC194 | Sensor Integration & Testing |
+| BALA SANDHIYA V | 7376251EC120 | Hardware Design & Circuit Integration |
+| LOGESH P | 7376251EC217 | Radar Integration & Signal Processing |
+| KISHORE R B | 7376251EC210 | Documentation, Validation & Presentation |
 
-- Complete radar-to-controller communication.
-- Integrate and validate all sensing modules.
-- Develop the custom PCB.
-- Implement and test directional haptic alert patterns.
-- Improve wearable packaging and ergonomics.
-- Develop the Wi-Fi monitoring dashboard.
-- Conduct controlled human-detection, motion-monitoring, and endurance tests.
-- Evaluate the prototype for further safety testing and certification requirements.
+## How to Run
+To be added.
 
-## Project Vision
-
-To develop a compact, modular, and scalable wearable safety-assistance platform that helps firefighters improve situational awareness and make better-informed decisions during challenging rescue operations.
+Development and testing instructions will be documented after the ESP32-S3 controller, radar communication, sensors, and alert modules are fully integrated and validated.
 
 ## Safety Disclaimer
 
-Pro Sight AI is a developing engineering prototype. It is intended as a supplementary safety-assistance system and is not a certified firefighter protective equipment system. It does not replace approved PPE, certified gas detection equipment, or established fire-rescue procedures.
+Smart Safety Vest is a developing engineering prototype. It is intended as a supplementary safety-assistance system and is not a certified firefighter protective equipment system. It does not replace approved PPE, certified gas detection equipment, or established fire-rescue procedures.
